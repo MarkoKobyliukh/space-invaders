@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrAwSer — Alien Grid</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <main class="browser-frame">
+    <header class="title-bar">
+      <span class="title-text">BrAwSer</span>
+      <span class="window-close" aria-hidden="true">X</span>
+    </header>
+
+    <section class="game-layout">
+      <!-- Left: 8x11 board + laser beam overlay layer -->
+      <div class="board-wrapper">
+        <div id="game-board" class="game-board" aria-label="Alien Grid Game Board"></div>
+        <div id="beam-layer" class="beam-layer" aria-hidden="true"></div>
+      </div>
+
+      <!-- Right: Score/Speed HUD + Start/Speed form -->
+      <aside class="sidebar">
+        <div class="hud">
+          <p>Score: <span id="hud-score">0</span></p>
+          <p>Speed: <span id="hud-speed">05</span></p>
+        </div>
+
+        <form id="control-form" class="control-box">
+          <label for="speed-select" class="speed-label">
+            <span>Speed</span>
+            <select id="speed-select" name="speed"></select>
+          </label>
+          <button id="start-btn" type="submit" class="start-btn">Start</button>
+        </form>
+
+        <p id="hud-status" class="status-text" role="status">
+          Select speed and press Start
+        </p>
+      </aside>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
