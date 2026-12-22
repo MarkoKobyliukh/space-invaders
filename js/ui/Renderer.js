@@ -1,19 +1,19 @@
 /**
  * Responsibilities: Render the 8*11 grid, ships, laser beam effect, and HUD values
  * Imports: config.js, errors.js
- * Exports: Render
+ * Exports: Renderer
  */
 
 import { GRID, GAMEPLAY, SPEED_OPTIONS} from "../config.js";
 import {DomMountError} from "../errors.js";
 
-export class Render{
+export class Renderer{
     constructor() {
         this.boardEl = this.requireElement('game-board');
         this.beamLayerEl = this.requireElement('beam-layer');
         this.scoreEl = this.requireElement('hud-score');
         this.speedEl = this.requireElement('hud-speed');
-        this.statusEl = this.requireElement('speed-select');
+        this.statusEl = this.requireElement('hud-status');
         this.speedSelectEl = this.requireElement('speed-select');
         this.startBtnEl = this.requireElement('start-btn');
 

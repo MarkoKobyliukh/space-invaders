@@ -1,7 +1,7 @@
 /**
  * Responsibilities: hold immutable game constants and tuning parameters
  * Imports: None (leaf configuration module)
- * Exports: GRID, GAMEPLAY, SPEED_OPTIONS, COLORS
+ * Exports: GRID, GAMEPLAY, WAVE, SPEED_OPTIONS, COLORS
  */
 
 // Relative board size required by the spec: 8 columns (width) * 11 rows (height)
@@ -16,20 +16,28 @@ export const GAMEPLAY = Object.freeze({
     SPEED_UP_THRESHOLD: 10_000,        // Increase speed tier after every 10_000  points
     MAX_SPEED_LEVEL: 10,               
     BEAM_DURATION_MS: 140,             // How long the player-to-alien laser beam stays visible
-    DESCENT_TIME_MS: 140,
+    DESCENT_TIME_FACTOR_MS: 400,       // Experimental time constant: one row every (11 - speed) * 400 ms
+});
+
+// Each wave is generated randomly within these limits
+export const WAVE = Object.freeze({
+    ROWS: 6,                 // Total ranks in one wave
+    START_ROWS: 2,           // Ranks visible when the wave begins
+    MIN_SHIPS_PER_ROW: 3,
+    MAX_SHIPS_PER_ROW: 6,
 });
 
 // Discrete speed choices shown in the right-hand selector 
 export const SPEED_OPTIONS = Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]);
 
-// Palette inspired by the mockup's pyramid formation and dark player ship
+// Mockup palette and dark player ship
 export const COLORS = Object.freeze({
     PLAYER: '#2e0854',
     ALIEN_PALETTE: Object.freeze([
-        '#ef3b14',
-        '#ffe600',
-        '#1478e6',
-        '#b5a7d6'
+        '#ffe600',  // yellow
+        '#ef3b14',  // red
+        '#1478e6',  // blue
+        '#b5a7d6'   // lavender
     ]),
 });
 
